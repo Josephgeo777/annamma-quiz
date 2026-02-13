@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Quiz ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(135deg,#ff4b6e,#ff758c);
+  color:white;
+  padding:20px;
+}
+
+/* Quiz Box */
+.quiz-box{
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:20px;
+  max-width:400px;
+  margin:auto;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  background:#ff4b6e;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff2e55;
+}
+
+/* Heart Game */
+#heartGame{
+display:none;
+}
+
+#heart{
+position:absolute;
+font-size:50px;
+cursor:pointer;
+}
+
+#score{
+font-size:22px;
+}
+
+#message{
+display:none;
+font-size:22px;
+margin-top:40px;
+color:yellow;
+font-weight:bold;
+}
+
+.love-img{
+width:200px;
+margin-top:20px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+animation: pop 1s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Valentine Special Quiz 💖</h1>
+
+<div class="quiz-box">
+<h3 id="question"></h3>
+<div id="answers"></div>
+</div>
+
+<!-- HEART GAME -->
+<div id="heartGame">
+<h1>💖 Catch My Heart 💖</h1>
+<p>Tap heart 10 times</p>
+<div id="score">Score: 0</div>
+<div id="heart">❤️</div>
+
+<div id="message">
+
+<p>Happy Valentine’s Day, my love ❤️</p>
+
+<p>You are the reason I smile at my phone like an idiot 😜</p>
+
+<p>Even if you bully me, I still love you more every day 💕🌹</p>
+
+<img src="annamma.jpeg" class="love-img">
+
+</div>
+</div>
+
+<script>
+
+/* QUIZ DATA */
+const quiz = [
+{
+q: "What do youlove the most?",
+a: ["TOMY","MANDHI","JOO"],
+correct: 2
+},
+{
+q: "Who is luckier in this relationship?",
+a: ["You","Nee","Vere aarelum?"],
+correct: [0,1]
+},
+{
+q: "What happens when we meet?",
+a: ["MANDHI KAZIKAN POVUM","HUGGGGG","LIP LOCK"],
+correct: 2
+},
+{
+q: "Do you love me?",
+a: ["Yes ❤️","YES ❤️","YESSS ❤️"],
+correct:[0,1,2]
+},
+{
+q: "What is my Hobby?",
+a: ["Making you smile 😊","Always in a play mood!!","ADI ONDAKALL"],
+correct: [1,2]
+},
+{
+q: "Who is cuter?",
+a: ["JOO","ANNU","KUTTAPPI"],
+correct:[0,2]
+}
+];
+
+let current = 0;
+
+function loadQuestion(){
+document.getElementById("question").innerText = quiz[current].q;
+
+let html="";
+quiz[current].a.forEach((ans,i)=>{
+html += `<button onclick="checkAnswer(${i})">${ans}</button>`;
+});
+
+document.getElementById("answers").innerHTML = html;
+}
+
+function checkAnswer(index){
+
+if(
+Array.isArray(quiz[current].correct)
+? quiz[current].correct.includes(index)
+: index === quiz[current].correct
+){
+current++;
+
+if(current < quiz.length){
+loadQuestion();
+}else{
+startHeartGame();
+}
+
+}else{
+alert("Wrong answer 😜");
+}
+}
+
+loadQuestion();
+
+/* HEART GAME */
+
+let score=0;
+const heart=document.getElementById("heart");
+const scoreText=document.getElementById("score");
+const message=document.getElementById("message");
+
+function startHeartGame(){
+document.querySelector(".quiz-box").style.display="none";
+document.getElementById("heartGame").style.display="block";
+moveHeart();
+}
+
+function moveHeart(){
+heart.style.left=Math.random()*(window.innerWidth-60)+"px";
+heart.style.top=Math.random()*(window.innerHeight-60)+"px";
+}
+
+heart.onclick=()=>{
+score++;
+scoreText.innerText="Score: "+score;
+moveHeart();
+
+if(score>=10){
+heart.style.display="none";
+message.style.display="block";
+}
+};
+
+</script>
+
+</body>
+</html>
